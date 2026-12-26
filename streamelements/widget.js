@@ -45,10 +45,10 @@ function formatText(tpl, data, highlight = true) {
     ? `<span class="highlight">${escapeHtml(data.user)}</span>`
     : escapeHtml(data.user);
   return escapeHtml(tpl)
-    .replace(/\{user\}/g, userHtml)
-    .replace(/\{amount\}/g, `<span class="highlight">${escapeHtml(data.amount)}</span>`)
-    .replace(/\{months\}/g, `<span class="highlight">${escapeHtml(data.months)}</span>`)
-    .replace(/\{message\}/g, escapeHtml(data.message || ""));
+    .replace(/\{user\}/g, () => userHtml)
+    .replace(/\{amount\}/g, () => `<span class="highlight">${escapeHtml(data.amount)}</span>`)
+    .replace(/\{months\}/g, () => `<span class="highlight">${escapeHtml(data.months)}</span>`)
+    .replace(/\{message\}/g, () => escapeHtml(data.message || ""));
 }
 
 function playSound(type) {
@@ -106,24 +106,29 @@ function renderAlert(item, onDone) {
   card.style.setProperty("--accent", meta.accent);
   card.style.setProperty("--accent-dark", meta.accentDark);
 
-  const subText = formatText(copy.sub || "", data, false).trim();
+  // Importante: no usar una variable llamada "subText" porque StreamElements reemplaza {subText} en el JS
+  const renderedSubtitle = formatText(copy.sub || "", data, false).trim();
+  const renderedMessage = formatText(copy.tpl, data, true);
   const imgUrl = `${config.baseUrl}/sprites/${item.type}.${config.spriteFormat}?t=${Date.now()}`;
 
-  card.innerHTML = `
-    <span class="rpg-corner tl"></span>
-    <span class="rpg-corner tr"></span>
-    <span class="rpg-corner bl"></span>
-    <span class="rpg-corner br"></span>
-    <div class="sprite-frame">
-      <img src="${imgUrl}" alt="${escapeHtml(item.type)} monito pixel art" />
-    </div>
-    <div class="alert-body">
-      <span class="alert-badge">${escapeHtml(meta.badge)}</span>
-      <div class="alert-message">${formatText(copy.tpl, data, true)}</div>
-      ${subText ? `<div class="alert-subtext">${subText}</div>` : ""}
-    </div>
-    <span class="rpg-caret"></span>
-  `;
+  const subtitleHtml = renderedSubtitle
+    ? '<div class="alert-subtext">' + renderedSubtitle + '</div>'
+    : '';
+
+  card.innerHTML =
+    '<span class="rpg-corner tl"></span>' +
+    '<span class="rpg-corner tr"></span>' +
+    '<span class="rpg-corner bl"></span>' +
+    '<span class="rpg-corner br"></span>' +
+    '<div class="sprite-frame">' +
+      '<img src="' + imgUrl + '" alt="' + escapeHtml(item.type) + ' monito pixel art" />' +
+    '</div>' +
+    '<div class="alert-body">' +
+      '<span class="alert-badge">' + escapeHtml(meta.badge) + '</span>' +
+      '<div class="alert-message">' + renderedMessage + '</div>' +
+      subtitleHtml +
+    '</div>' +
+    '<span class="rpg-caret"></span>';
 
   stage.appendChild(card);
   void card.offsetWidth;
