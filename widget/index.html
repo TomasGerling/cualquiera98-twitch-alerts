@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alertas Twitch — Cualquiera98 (Monito Pixel Art)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="alert-stage" aria-live="polite"></main>
+
+  <section id="preview-panel" aria-label="Panel de prueba de alertas">
+    <div class="panel-header">
+      <span class="panel-title">CUALQUIERA98 — MONITO ALERTS</span>
+      <div class="panel-row">
+        <span>Fondo:</span>
+        <button class="bg-toggle" type="button" data-bg="dark">Oscuro</button>
+        <button class="bg-toggle" type="button" data-bg="light">Claro</button>
+        <button class="bg-toggle" type="button" data-bg="chroma">Chroma</button>
+      </div>
+    </div>
+
+    <div class="panel-buttons">
+      <button class="panel-btn" type="button" data-alert="follow" style="--btn-color:#4ade80">Follow</button>
+      <button class="panel-btn" type="button" data-alert="sub" style="--btn-color:#facc15">Sub</button>
+      <button class="panel-btn" type="button" data-alert="resub" style="--btn-color:#fb923c">Resub</button>
+      <button class="panel-btn" type="button" data-alert="gift" style="--btn-color:#f472b6">Gift Sub</button>
+      <button class="panel-btn" type="button" data-alert="bits" style="--btn-color:#38bdf8">Bits</button>
+      <button class="panel-btn" type="button" data-alert="raid" style="--btn-color:#c084fc">Raid</button>
+    </div>
+
+    <div class="panel-row">
+      <label>Usuario <input id="p-user" type="text" value="NicoARG" /></label>
+      <label>Cantidad/Meses <input id="p-amount" type="number" min="1" value="10" style="width:74px" /></label>
+      <label style="flex:1;min-width:180px">Mensaje <input id="p-msg" type="text" value="¡Qué buen stream, capo!" style="width:100%" /></label>
+      <label>Vol <input id="p-vol" type="range" min="0" max="100" value="65" /> <span id="p-vol-val">65%</span></label>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="alerts.js"></script>
+</body>
+</html>
