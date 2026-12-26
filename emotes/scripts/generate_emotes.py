@@ -795,6 +795,68 @@ def make_enojado_gif():
     return frames, 80
 
 
+def make_saludo_gif():
+    """Monito saludando feliz con la manito de lado a lado, guiño y colita."""
+    frames = []
+    for i in range(8):
+        img = new_canvas()
+        oy = [0, -1, 0, -1, 0, -1, 0, -1][i]
+        wink = i in (2, 3, 6, 7)
+        eyes = "wink" if wink else "normal"
+        mouth = "open" if i in (1, 2, 5, 6) else "smile"
+        draw_monkey_bust(
+            img,
+            ox=-2,
+            oy=1 + oy,
+            eyes=eyes,
+            mouth=mouth,
+            left_arm="down",
+            right_arm=None,
+            tail_phase=i,
+        )
+        # Brazo derecho bien visible saludando claramente de un lado al otro
+        phase = i % 4
+        if phase == 0:  # mano al medio-alto
+            stamp(img, [
+                "..OO..",
+                ".OssO.",
+                ".OcsO.",
+                "OlmO..",
+                "OO....",
+            ], 21, 13 + oy)
+            px(img, 24, 9 + oy, "Y")
+        elif phase == 1:  # mano inclinada afuera (hola!)
+            stamp(img, [
+                "...OO.",
+                "..OssO",
+                ".OcsO.",
+                "OlmO..",
+                "OO....",
+            ], 21, 12 + oy)
+            px(img, 22, 10 + oy, "W")
+            px(img, 26, 9 + oy, "Y")
+        elif phase == 2:  # mano al medio-bajo
+            stamp(img, [
+                "..OO..",
+                ".OssO.",
+                ".OcsO.",
+                "OlmO..",
+                "OO....",
+            ], 21, 14 + oy)
+            px(img, 25, 11 + oy, "W")
+        else:  # mano inclinada adentro
+            stamp(img, [
+                ".OO...",
+                ".OssO.",
+                ".OcsO.",
+                "OlmO..",
+                "OO....",
+            ], 21, 13 + oy)
+            px(img, 26, 11 + oy, "Y")
+        frames.append(img)
+    return frames, 115
+
+
 # ---------- Export ----------
 
 STATIC_EMOTES = [
@@ -809,6 +871,7 @@ STATIC_EMOTES = [
 ]
 
 ANIM_EMOTES = [
+    ("saludo_gif", make_saludo_gif),
     ("baile", make_baile),
     ("musica", make_musica),
     ("spin", make_spin),
