@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotes Twitch — Cualquiera98</title>
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --panel: #18181b;
+      --border: #2f2f35;
+      --text: #efeff1;
+      --muted: #adadb8;
+      --purple: #9147ff;
+    }
+    body.light {
+      --bg: #f7f7f8;
+      --panel: #ffffff;
+      --border: #dedee3;
+      --text: #0e0e10;
+      --muted: #53535f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { font-size: 20px; }
+    header h1 span { color: var(--purple); }
+    .toggle {
+      padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); cursor: pointer; font-weight: 600;
+    }
+    .layout {
+      display: grid; grid-template-columns: 1fr 310px; gap: 18px;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      cursor: pointer; transition: transform .1s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--purple); }
+    .card img { image-rendering: pixelated; }
+    .sizes {
+      display: flex; align-items: flex-end; gap: 8px;
+      padding: 6px 8px; border-radius: 6px;
+      background: rgba(128,128,128,0.12);
+    }
+    .meta { text-align: center; font-size: 12px; }
+    .meta strong { display: block; font-size: 13px; }
+    .meta .code { color: var(--muted); font-family: monospace; font-size: 11px; }
+    .badge {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+      background: #2f2f35; color: #fff;
+    }
+    .badge.GIF { background: #9147ff; }
+    .badge.PNG { background: #16a34a; }
+    .chat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      max-height: 620px;
+    }
+    .chat-head {
+      padding: 10px 14px; font-weight: 700; font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    .chat-body {
+      padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      font-size: 14px; line-height: 1.4;
+    }
+    .chat-msg img {
+      width: 28px; height: 28px; vertical-align: middle; image-rendering: pixelated;
+    }
+    .u0 { color: #4ade80; font-weight: 700; }
+    .u1 { color: #f472b6; font-weight: 700; }
+    .u2 { color: #38bdf8; font-weight: 700; }
+    .u3 { color: #facc15; font-weight: 700; }
+    .u4 { color: #c084fc; font-weight: 700; }
+    .hint { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><span>Cualquiera98</span> — 13 Emotes Pixel Art 16-bit</h1>
+        <p class="hint">Mostrando tamaños reales de Twitch (112, 56 y 28 px). Hacé clic en cualquier emote para enviarlo al chat.</p>
+      </div>
+      <button class="toggle" id="themeBtn">Cambiar a modo claro</button>
+    </header>
+
+    <div class="layout">
+      <div class="grid" id="grid"></div>
+      <aside class="chat">
+        <div class="chat-head">Simulación Chat de Twitch</div>
+        <div class="chat-body" id="chat"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const EMOTES = [{"name": "saludo", "kind": "PNG", "label": "Saludo", "code": "cualq98Saludo", "user": "LucasARG", "msg": "buenas gente! ", "src": "twitch_ready/png/saludo_112.png"}, {"name": "baile", "kind": "GIF", "label": "Baile", "code": "cualq98Baile", "user": "MicaOK", "msg": "tremendo temazo ", "src": "twitch_ready/gif/baile_112.gif"}, {"name": "enojado", "kind": "PNG", "label": "Enojado", "code": "cualq98Enojado", "user": "NicoTwitch", "msg": "me mataron de nuevo ", "src": "twitch_ready/png/enojado_112.png"}, {"name": "amor", "kind": "PNG", "label": "Amor", "code": "cualq98Amor", "user": "Sofi99", "msg": "aguante Cualquiera98 ", "src": "twitch_ready/png/amor_112.png"}, {"name": "lurk", "kind": "PNG", "label": "Lurk", "code": "cualq98Lurk", "user": "MateoZ", "msg": "estoy trabajando pero dejo el stream ", "src": "twitch_ready/png/lurk_112.png"}, {"name": "sueno", "kind": "PNG", "label": "Sue\u00f1o", "code": "cualq98Sueno", "user": "RamiARG", "msg": "ya me voy a dormir ", "src": "twitch_ready/png/sueno_112.png"}, {"name": "musica", "kind": "GIF", "label": "M\u00fasica", "code": "cualq98Musica", "user": "ValenStream", "msg": "subile a esa m\u00fasica ", "src": "twitch_ready/gif/musica_112.gif"}, {"name": "spin", "kind": "GIF", "label": "Spin", "code": "cualq98Spin", "user": "Fede_ok", "msg": "wiii ", "src": "twitch_ready/gif/spin_112.gif"}, {"name": "fuego", "kind": "GIF", "label": "Fuego (mechero)", "code": "cualq98Fuego", "user": "CamilaX", "msg": "qu\u00e9 recital por favor ", "src": "twitch_ready/gif/fuego_112.gif"}, {"name": "enojado_gif", "kind": "GIF", "label": "Enojado (GIF)", "code": "cualq98EnojadoGif", "user": "TotoGamer", "msg": "nooo el lag ", "src": "twitch_ready/gif/enojado_gif_112.gif"}, {"name": "payaso", "kind": "PNG", "label": "Payaso", "code": "cualq98Payaso", "user": "JaviCBA", "msg": "me la re cre\u00ed ", "src": "twitch_ready/png/payaso_112.png"}, {"name": "f", "kind": "PNG", "label": "F", "code": "cualq98F", "user": "AgusMDQ", "msg": "en el chat porfa ", "src": "twitch_ready/png/f_112.png"}, {"name": "gg", "kind": "PNG", "label": "GG", "code": "cualq98GG", "user": "PatoARG", "msg": "partidaza!! ", "src": "twitch_ready/png/gg_112.png"}];
+    const grid = document.getElementById("grid");
+    const chat = document.getElementById("chat");
+    const themeBtn = document.getElementById("themeBtn");
+
+    function addChat(e, idx) {
+      const row = document.createElement("div");
+      row.className = "chat-msg";
+      row.innerHTML = `<span class="u${idx % 5}">${e.user}</span>: ${e.msg}<img src="${e.src}" alt="${e.code}" title="${e.code}" />`;
+      chat.appendChild(row);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    EMOTES.forEach((e, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="badge ${e.kind}">${e.kind}</span>
+        <img src="${e.src}" width="84" height="84" alt="${e.label}" />
+        <div class="sizes">
+          <img src="${e.src}" width="56" height="56" alt="56" />
+          <img src="${e.src}" width="28" height="28" alt="28" />
+        </div>
+        <div class="meta">
+          <strong>${e.label}</strong>
+          <span class="code">${e.code}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => addChat(e, idx));
+      grid.appendChild(card);
+      addChat(e, idx);
+    });
+
+    themeBtn.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeBtn.textContent = isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
+    });
+  </script>
+</body>
+</html>
