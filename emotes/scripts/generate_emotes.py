@@ -490,19 +490,65 @@ def make_amor():
 
 def make_lurk():
     img = new_canvas()
-    # Monito bajito mirando de costado detras de hojitas
-    draw_monkey_bust(img, oy=6, eyes="normal", mouth="flat", show_body=False, look_x=1, blush=False)
-    # Arbusto / hojas verdes pixel en primer plano
-    for x in range(0, 28):
-        px(img, x, 27, "O")
-        px(img, x, 26, "k")
-        px(img, x, 25, "G" if (x % 3 != 0) else "g")
-    # Onditas de hojas arriba
-    for hx in [2, 6, 11, 16, 20, 24]:
-        px(img, hx, 24, "g")
-        px(img, hx + 1, 24, "G")
-        px(img, hx, 23, "O")
-        px(img, hx + 1, 23, "O")
+    # Monito espiando de reojo detras de un cartel de LURK
+    draw_monkey_bust(img, oy=-1, eyes="normal", mouth="flat", show_body=False, look_x=1, blush=False)
+    # Hojitas chiquitas asomando atras a los costados para toque sigiloso
+    stamp(img, [".O.", "GgO", "GO."], 1, 18)
+    stamp(img, [".O.", "OgG", ".OG"], 24, 18)
+    # Cartel blanco/crema centrado con borde oscuro (19x9 px)
+    draw_sign_hands(img, 4, 17, 20, 10)
+    # L U R K (3x5 px c/u + 1px de espacio = 15px de ancho, centrado en x=6..20)
+    lurk_txt = [
+        "V..V.V.VV..V.V.",
+        "V..V.V.V.V.VV..",
+        "V..V.V.VV..V.V.",
+        "V..V.V.V.V.V.V.",
+        "VV..V..V.V.V.V.",
+    ]
+    # Redibujamos L U R K bien nitida y con sombra suave para maxima lectura en 28x28
+    letters = {
+        "L": [
+            "V..",
+            "V..",
+            "V..",
+            "V..",
+            "VVV",
+        ],
+        "U": [
+            "V.V",
+            "V.V",
+            "V.V",
+            "V.V",
+            "VVV",
+        ],
+        "R": [
+            "VV.",
+            "V.V",
+            "VV.",
+            "V.V",
+            "V.V",
+        ],
+        "K": [
+            "V.V",
+            "V.V",
+            "VV.",
+            "V.V",
+            "V.V",
+        ],
+    }
+    lx = 6
+    ly = 19
+    for ch in "LURK":
+        pat = letters[ch]
+        for r, row in enumerate(pat):
+            for c, p in enumerate(row):
+                if p == "V":
+                    px(img, lx + c, ly + r + 1, "v")  # brillo violeta sutil abajo
+        for r, row in enumerate(pat):
+            for c, p in enumerate(row):
+                if p == "V":
+                    px(img, lx + c, ly + r, "V")
+        lx += 4
     return img
 
 
