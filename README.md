@@ -29,6 +29,18 @@ El [ZIP](Reino-de-Cualquiera.zip) contiene solo las melodías en MP3 mono a 44,1
 
 Cada diálogo admite dos líneas opcionales. Usá `@` para el nombre y `#` para la cantidad. Por ejemplo, `¡Gracias, @!` y `¡Llegaron # refuerzos!`. Para recuperar el texto original, dejá el campo vacío. Usá frases cortas y probá también un nombre de 25 caracteres. Si modificás el código en GitHub, volvé a copiarlo en StreamElements para actualizar la versión instalada.
 
+## Gaming · Casa del árbol
+
+**30 de diciembre de 2026 · Beta 1** — Tomás probó el widget en StreamElements. [Abrir el simulador y copiar el código](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/casa-del-arbol/) · [Instalación, recortes de OBS y comandos](streamelements/casa-del-arbol/README.md)
+
+El juego ocupa los 1920 × 1080 px. Una sola fuente de navegador alimenta cuatro escenas, cada una con un recorte distinto. La cámara de 360 × 240 se espeja en las dos escenas izquierdas. El monito de 136 px conserva sus saludos al cambiar de esquina.
+
+- El marco crece durante dos horas, desde los primeros brotes hasta el farol.
+- Siete eventos activan reacciones silenciosas. El monito puede imitar a seis personajes medievales y cambiarse de ropa en una nube de polvo.
+- El chat muestra hasta tres mensajes durante seis segundos. Usá `!monoinicio` al empezar el directo y `!marcochat` para mostrar u ocultar los mensajes.
+
+La mascota de gaming tiene su propio historial. En esta escena usá la Casa del árbol junto con las alertas medievales y reservá el monito V4 independiente para las demás escenas.
+
 ## Monito de guardia V4
 
 [Instrucciones](streamelements/monito/) · [JS de la mascota](streamelements/monito/widget.js) · [Comando para el bot](streamelements/monito/mono.txt)
