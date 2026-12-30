@@ -1,82 +1,133 @@
 {
-  "baseUrl": {
-    "type": "text",
-    "label": "URL base de assets (GitHub Pages)",
-    "value": "https://tomasgerling.github.io/cualquiera98-twitch-alerts/assets"
-  },
-  "spriteFormat": {
-    "type": "dropdown",
-    "label": "Formato de imagen",
-    "value": "apng",
-    "options": {
-      "apng": "APNG (máxima nitidez)",
-      "gif": "GIF (compatibilidad total)"
-    }
-  },
-  "volume": {
+  "musicLevel": {
     "type": "slider",
-    "label": "Volumen de alertas (%)",
-    "value": 65,
+    "label": "Volumen de melodías (%)",
+    "value": 25,
     "min": 0,
     "max": 100,
-    "step": 5
+    "step": 1
   },
-  "durationSec": {
+  "textLevel": {
     "type": "slider",
-    "label": "Duración en pantalla (seg)",
+    "label": "Volumen de escritura (%)",
+    "value": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "seconds": {
+    "type": "slider",
+    "label": "Duración en segundos",
     "value": 6,
-    "min": 3,
+    "min": 5,
     "max": 12,
     "step": 1
   },
-  "followText": {
-    "type": "text",
-    "label": "Texto Follow",
-    "value": "¡{user} se sumó a la selva! Gracias por el follow, genio"
+  "uiChime": {
+    "type": "checkbox",
+    "label": "Sonido de apertura y cierre",
+    "value": false
   },
-  "followSubtext": {
-    "type": "text",
-    "label": "Subtexto Follow",
-    "value": "Bienvenido al stream de Cualquiera98"
+  "demo_follow": {
+    "type": "button",
+    "label": "Probar Follow",
+    "value": "Probar Follow"
   },
-  "subText": {
+  "followLine1": {
     "type": "text",
-    "label": "Texto Sub",
-    "value": "¡{user} se suscribió! Qué crack, aguante la banda"
+    "label": "Follow · Línea 1 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
   },
-  "subSubtext": {
+  "followLine2": {
     "type": "text",
-    "label": "Subtexto Sub",
-    "value": "Nivel +1 en la selva"
+    "label": "Follow · Línea 2 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
   },
-  "resubText": {
-    "type": "text",
-    "label": "Texto Resub",
-    "value": "¡{user} renovó la sub por {months} meses! Un fenómeno"
+  "demo_sub": {
+    "type": "button",
+    "label": "Probar Sub",
+    "value": "Probar Sub"
   },
-  "giftText": {
+  "subLine1": {
     "type": "text",
-    "label": "Texto Gift Sub",
-    "value": "¡{user} regaló {amount} sub(s)! Tremendo capo"
+    "label": "Sub · Línea 1 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
   },
-  "giftSubtext": {
+  "subLine2": {
     "type": "text",
-    "label": "Subtexto Gift Sub",
-    "value": "Lluvia de regalos en el chat"
+    "label": "Sub · Línea 2 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
   },
-  "bitsText": {
-    "type": "text",
-    "label": "Texto Bits",
-    "value": "¡{user} tiró {amount} bits!"
+  "demo_resub": {
+    "type": "button",
+    "label": "Probar Resub",
+    "value": "Probar Resub"
   },
-  "raidText": {
+  "resubLine1": {
     "type": "text",
-    "label": "Texto Raid",
-    "value": "¡Se pudre todo! {user} cae con {amount} raiders"
+    "label": "Resub · Línea 1 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
   },
-  "raidSubtext": {
+  "resubLine2": {
     "type": "text",
-    "label": "Subtexto Raid",
-    "value": "Abran paso a la manada"
+    "label": "Resub · Línea 2 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
+  },
+  "demo_gift": {
+    "type": "button",
+    "label": "Probar Sub regalada",
+    "value": "Probar Sub regalada"
+  },
+  "giftLine1": {
+    "type": "text",
+    "label": "Sub regalada · Línea 1 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
+  },
+  "giftLine2": {
+    "type": "text",
+    "label": "Sub regalada · Línea 2 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
+  },
+  "demo_bits": {
+    "type": "button",
+    "label": "Probar Bits",
+    "value": "Probar Bits"
+  },
+  "bitsLine1": {
+    "type": "text",
+    "label": "Bits · Línea 1 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
+  },
+  "bitsLine2": {
+    "type": "text",
+    "label": "Bits · Línea 2 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
+  },
+  "demo_raid": {
+    "type": "button",
+    "label": "Probar Raid",
+    "value": "Probar Raid"
+  },
+  "raidLine1": {
+    "type": "text",
+    "label": "Raid · Línea 1 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
+  },
+  "raidLine2": {
+    "type": "text",
+    "label": "Raid · Línea 2 opcional (@ usuario, # cantidad)",
+    "value": "",
+    "group": "Diálogos"
   }
 }

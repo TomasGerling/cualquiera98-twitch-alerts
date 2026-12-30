@@ -1,6 +1,8 @@
-# Emotes de Twitch — Cualquiera98 (Monito Pixel Art 16-bit) 🐒
+# Emotes clásicos de Twitch — Cualquiera98 (Monito Pixel Art 16-bit) 🐒
 
-Pack completo de **13 emotes** (8 estáticos `.png` y 5 animados `.gif`) en los 3 tamaños oficiales de Twitch: **`28×28`**, **`56×56`** y **`112×112`** (cuadrícula base `28×28` escalada exactamente `1× / 2× / 4×`, nitidez perfecta en chat).
+[Ver los 16 diseños nuevos de la V2](../README.md#emotes-del-monito-v2) · [Abrir carpeta V2](monito-v2/)
+
+Colección original con 8 emotes estáticos y variantes animadas en los 3 tamaños oficiales de Twitch: **`28×28`**, **`56×56`** y **`112×112`** (cuadrícula base `28×28` escalada exactamente `1× / 2× / 4×`, nitidez perfecta en chat).
 
 - **Preview interactivo en vivo (chat oscuro/claro de Twitch)**: https://tomasgerling.github.io/cualquiera98-twitch-alerts/emotes/
 

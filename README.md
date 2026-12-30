@@ -1,27 +1,70 @@
-# Alertas de Twitch — Cualquiera98 (Monito Pixel Art 16-bit) 🐒
+# El Reino de Cualquiera
 
-Pack completo de **6 alertas animadas** estilo *Stardew Valley / GBA / SNES* con **cuadro de diálogo RPG retro**, sonidos chiptune 16-bit y textos en español de Argentina.
+Alertas medievales en pixel art, mascota interactiva, emotes y emblemas para el canal **Cualquiera98**. Los personajes hablan con texto progresivo y sonidos cortos de RPG. La mascota funciona de manera independiente.
 
-- **Preview en vivo (GitHub Pages)**: https://tomasgerling.github.io/cualquiera98-twitch-alerts/
+**[Probar las alertas y copiar el widget](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/)** · [Descargar las seis melodías](https://tomasgerling.github.io/cualquiera98-twitch-alerts/Reino-de-Cualquiera.zip) · [Probar la mascota](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/monito/preview.html)
 
-## Cómo ponerlas en StreamElements CON el cuadro RPG retro (Recomendado)
-1. En StreamElements → **Streaming Tools** → **Overlays** → editá tu overlay.
-2. Hacé clic en **`+`** → **Static / Custom** → **Custom Widget**.
-3. Hacé clic en **OPEN EDITOR** y pegá cada archivo de la carpeta [`streamelements/`](streamelements/) en su pestaña:
-   - **HTML** ← `streamelements/widget.html`
-   - **CSS** ← `streamelements/widget.css`
-   - **JS** ← `streamelements/widget.js`
-   - **Fields** ← `streamelements/fields.json`
-4. Hacé clic en **DONE**, después **Save**.
-5. Tamaño recomendado del widget: **`760 × 260`** px.
-6. ¡Probalo con **Emulate** (Follow / Sub / Gift / Cheer / Raid)!
-   - Desde la pestaña **Settings** del widget vas a poder cambiar volumen, duración y todos los textos sin tocar código.
+## Alertas medievales
 
-> Tip: si usás este Custom Widget, apagá el AlertBox común para que no salgan alertas duplicadas.
+Cada personaje tiene tres poses. El cuadro mide 360 × 80 píxeles de base y se escala con fondo transparente. Los nombres, los meses y las cantidades provienen de los eventos de StreamElements.
 
-## Estructura del repo
-- `assets/sprites/` — `follow`, `sub`, `resub`, `gift`, `bits`, `raid` (`.apng`, `.gif`, `_preview.png`, `_sheet.png`)
-- `assets/sounds/` — 6 efectos chiptune 16-bit (`.mp3`, `.ogg`, `.wav`)
-- `streamelements/` — **Custom Widget listo para pegar en StreamElements** con el cuadro RPG retro
-- `widget/` — versión standalone / OBS Browser Source (`widget/index.html?preview=1`)
-- `scripts/` — generadores Python reproducibles (`generate_sprites.py` y `generate_sounds.py`)
+| Evento | Personaje | Acción | MP3 |
+| --- | --- | --- | --- |
+| Follow | Tabernero | Levanta la jarra para dar la bienvenida | [follow.mp3](assets/reino/follow.mp3) |
+| Sub | Rey | Nombra caballero al espectador | [sub.mp3](assets/reino/sub.mp3) |
+| Resub | Escribano | Consulta los meses en su libro | [resub.mp3](assets/reino/resub.mp3) |
+| Subs regaladas | Mago | Conjura un regalo | [gift.mp3](assets/reino/gift.mp3) |
+| Bits | Herrero | Golpea la gema al ritmo de La forja | [bits.mp3](assets/reino/bits.mp3) |
+| Raid | Guardia | Avisa desde la muralla | [raid.mp3](assets/reino/raid.mp3) |
+
+El [ZIP](Reino-de-Cualquiera.zip) contiene solo las melodías en MP3 mono a 44,1 kHz y 192 kbps. El widget incluye los mismos audios y genera el sonido de escritura por separado. Los eventos entran en una cola. Una tanda de regalos comunitarios se anuncia una vez mediante el evento inicial.
+
+## Instalar en StreamElements y OBS
+
+1. Abrí la [página de instalación](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/). Elegí un personaje para simular el evento con nombre y cantidad de prueba.
+2. En StreamElements, abrí el overlay y agregá un **Custom Widget** de **900 × 200 px** o **720 × 160 px**. Dejá el widget de la mascota como está.
+3. En **Open Editor**, vaciá HTML y CSS o usá [widget.html](streamelements/widget.html) y [widget.css](streamelements/widget.css). Reemplazá todo el contenido de **JS** con [widget.js](streamelements/widget.js) y el de **Fields** con [fields.json](streamelements/fields.json). Los botones de la página de instalación copian el contenido completo.
+4. Guardá con **Done** y **Save**. En las opciones del widget hay seis botones de prueba. Probá también **Emulate**. Configurá el volumen de melodía y escritura por separado, la duración de 5 a 12 segundos y el sonido opcional de apertura y cierre.
+5. Cuando funcione, ocultá o desactivá la fuente anterior de alertas para evitar duplicados. Usá en OBS la URL del **overlay de StreamElements**. Si ya está agregado, actualizá la caché de la fuente. La página de prueba de GitHub solo simula eventos.
+
+Cada diálogo admite dos líneas opcionales. Usá `@` para el nombre y `#` para la cantidad. Por ejemplo, `¡Gracias, @!` y `¡Llegaron # refuerzos!`. Para recuperar el texto original, dejá el campo vacío. Usá frases cortas y probá también un nombre de 25 caracteres. Si modificás el código en GitHub, volvé a copiarlo en StreamElements para actualizar la versión instalada.
+
+## Monito de guardia V4
+
+[Instrucciones](streamelements/monito/) · [JS de la mascota](streamelements/monito/widget.js) · [Comando para el bot](streamelements/monito/mono.txt)
+
+Instalá el JS en **otro Custom Widget** de 180 × 180 px. La mascota saluda al primer mensaje de cada persona, reacciona a las alertas, juega, recibe visitas del petshop, encuentra sombreros y se duerme después de tres minutos de silencio.
+
+- **Chat** — `!monito`, `!banana`, `!mate`, `!acariciar`, `!bailar`, `!regalo`, `!despertar` y `!amistad`. La espera compartida es de ocho segundos. Para explicar los comandos, registrá `!mono` con la línea de mono.txt.
+- **Canal** — Escribí `!monoinicio` una sola vez al inicio de cada directo. Para hacer pruebas usá `!pruebasaludo`, `!pruebacofre`, `!pruebamascota`, `!pruebaevento` y `!monosiesta`.
+- **Memoria** — SE_API.store guarda los identificadores y contadores de amistad de hasta 500 perfiles, además de los participantes del directo. Cada visita suma dos puntos y las primeras tres interacciones válidas suman uno cada una. Hay saludos por regreso y rachas de 5, 10, 25, 50 y 100 directos.
+
+## Emotes del monito V2
+
+**16 diseños y 44 archivos** en [monito-v2](emotes/monito-v2/). Hay 14 diseños en [28](emotes/monito-v2/28/), [56](emotes/monito-v2/56/) y [112](emotes/monito-v2/112/) px, más dos GIF de [440 px](emotes/monito-v2/440/).
+
+### PNG · 112 px
+
+<img alt="Saludo" src="emotes/monito-v2/112/Saludo.png" width="56" height="56"> <img alt="Enojado" src="emotes/monito-v2/112/Enojado.png" width="56" height="56"> <img alt="Amor" src="emotes/monito-v2/112/Amor.png" width="56" height="56"> <img alt="Lurk" src="emotes/monito-v2/112/Lurk.png" width="56" height="56"> <img alt="Sueno" src="emotes/monito-v2/112/Sueno.png" width="56" height="56"> <img alt="Payaso" src="emotes/monito-v2/112/Payaso.png" width="56" height="56"> <img alt="F" src="emotes/monito-v2/112/F.png" width="56" height="56"> <img alt="GG" src="emotes/monito-v2/112/GG.png" width="56" height="56">
+
+[Saludo](emotes/monito-v2/112/Saludo.png) · [Enojado](emotes/monito-v2/112/Enojado.png) · [Amor](emotes/monito-v2/112/Amor.png) · [Lurk](emotes/monito-v2/112/Lurk.png) · [Sueño](emotes/monito-v2/112/Sueno.png) · [Payaso](emotes/monito-v2/112/Payaso.png) · [F](emotes/monito-v2/112/F.png) · [GG](emotes/monito-v2/112/GG.png)
+
+### GIF · 112 px
+
+<img alt="Saludo" src="emotes/monito-v2/112/Saludo.gif" width="56" height="56"> <img alt="Enojado" src="emotes/monito-v2/112/Enojado.gif" width="56" height="56"> <img alt="Baile" src="emotes/monito-v2/112/Baile.gif" width="56" height="56"> <img alt="Musica" src="emotes/monito-v2/112/Musica.gif" width="56" height="56"> <img alt="Spin" src="emotes/monito-v2/112/Spin.gif" width="56" height="56"> <img alt="Fuego" src="emotes/monito-v2/112/Fuego.gif" width="56" height="56">
+
+[Saludo](emotes/monito-v2/112/Saludo.gif) · [Enojado](emotes/monito-v2/112/Enojado.gif) · [Baile](emotes/monito-v2/112/Baile.gif) · [Música](emotes/monito-v2/112/Musica.gif) · [Spin](emotes/monito-v2/112/Spin.gif) · [Fuego](emotes/monito-v2/112/Fuego.gif)
+
+### GIF · 440 px
+
+<img alt="Comiendo" src="emotes/monito-v2/440/Comiendo.gif" width="56" height="56"> <img alt="POG" src="emotes/monito-v2/440/POG.gif" width="56" height="56">
+
+[Comiendo](emotes/monito-v2/440/Comiendo.gif) · [POG](emotes/monito-v2/440/POG.gif)
+
+La [colección clásica](emotes/README.md) y su [ZIP](cualquiera98-twitch-emotes.zip) se conservan por separado.
+
+## Emblemas y versiones anteriores
+
+- [Emblemas de Wrex y Liara](badges/) en PNG de 128 × 128 px y su generador.
+- [Demo clásica](https://tomasgerling.github.io/cualquiera98-twitch-alerts/widget/?preview=1) y [widget clásico de StreamElements](streamelements/clasico/). Los recursos originales siguen en [sprites](assets/sprites/) y [sonidos](assets/sounds/).
+- [Scripts](scripts/) para generar los recursos clásicos. Para comprobar la cola, los eventos y los disparadores de audio del widget medieval, ejecutá `node scripts/test-reino.cjs` desde la raíz con Node 18 o posterior. La prueba usa un navegador simulado.

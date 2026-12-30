@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  --rpg-bg: rgba(20, 16, 30, 0.92);
+  --rpg-inner-border: rgba(255, 244, 214, 0.22);
+  --rpg-outer: #120d1a;
+  --rpg-text: #fff7e6;
+  --rpg-muted: #d6c8b4;
+  --accent: #4ade80;
+  --accent-dark: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  -webkit-font-smoothing: none;
+}
+
+#se-alert-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.rpg-alert {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 660px;
+  width: min(94vw, 660px);
+  padding: 16px 22px 16px 14px;
+  background: var(--rpg-bg);
+  color: var(--rpg-text);
+  box-shadow:
+    0 -4px 0 0 var(--accent),
+    0 4px 0 0 var(--accent),
+    -4px 0 0 0 var(--accent),
+    4px 0 0 0 var(--accent),
+    0 -8px 0 0 var(--rpg-outer),
+    0 8px 0 0 var(--rpg-outer),
+    -8px 0 0 0 var(--rpg-outer),
+    8px 0 0 0 var(--rpg-outer),
+    -4px -4px 0 0 var(--rpg-outer),
+    4px -4px 0 0 var(--rpg-outer),
+    -4px 4px 0 0 var(--rpg-outer),
+    4px 4px 0 0 var(--rpg-outer),
+    0 14px 28px rgba(0, 0, 0, 0.52);
+  opacity: 0;
+  transform: translateY(20px) scale(0.92);
+  image-rendering: pixelated;
+}
+
+.rpg-alert::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--rpg-inner-border);
+  pointer-events: none;
+}
+
+.rpg-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--rpg-text);
+  box-shadow: inset 0 0 0 2px var(--accent-dark);
+}
+.rpg-corner.tl { top: -2px; left: -2px; }
+.rpg-corner.tr { top: -2px; right: -2px; }
+.rpg-corner.bl { bottom: -2px; left: -2px; }
+.rpg-corner.br { bottom: -2px; right: -2px; }
+
+.rpg-alert.is-entering {
+  animation: rpgPopIn 0.42s cubic-bezier(0.2, 1.3, 0.35, 1) forwards;
+}
+
+.rpg-alert.is-leaving {
+  animation: rpgPopOut 0.35s ease-in forwards;
+}
+
+@keyframes rpgPopIn {
+  0% { opacity: 0; transform: translateY(26px) scale(0.84); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rpgPopOut {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-18px) scale(0.92); }
+}
+
+.sprite-frame {
+  flex: 0 0 118px;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+}
+
+.sprite-frame img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.alert-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alert-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #16101d;
+  font-family: 'Press Start 2P', 'Silkscreen', monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 0 0 var(--accent-dark);
+}
+
+.alert-message {
+  font-size: 17px;
+  line-height: 1.38;
+  color: var(--rpg-text);
+  text-shadow: 2px 2px 0 #100b16;
+  word-wrap: break-word;
+}
+
+.alert-message .highlight {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.alert-subtext {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--rpg-muted);
+  text-shadow: 1px 1px 0 #100b16;
+  min-height: 14px;
+}
+
+.rpg-caret {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--accent);
+  animation: caretBlink 0.75s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.25; transform: translateY(2px); }
+}
