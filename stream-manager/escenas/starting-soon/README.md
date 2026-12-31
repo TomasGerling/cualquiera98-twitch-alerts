@@ -4,7 +4,7 @@ Escena de inicio de Cualquiera98 con Kualqui junto a la fogata, faro, velero y u
 
 ## Configurar OBS
 
-1. Ejecutá [Stream Manager 0.7.4](../../README.md).
+1. Ejecutá [Stream Manager 0.7.5](../../README.md).
 2. Agregá una fuente de navegador de 1920 × 1080 a 30 FPS con [http://127.0.0.1:3098/inicio](http://127.0.0.1:3098/inicio). Dejá desmarcado **Archivo local**. Si ya usabas la 0.7.3, actualizá la fuente.
 3. En el panel, abrí **OBS**, seleccioná **Starting Soon** para tu escena de inicio y guardá el automático. También podés seleccionar la salida manual desde **Twitch**.
 4. La música va en otra fuente. Si querés diálogos medievales además de las reacciones del mono, reutilizá la fuente de alertas y activala para esta escena.

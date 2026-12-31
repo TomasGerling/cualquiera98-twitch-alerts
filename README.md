@@ -4,11 +4,11 @@ Alertas medievales en pixel art, mascota interactiva, emotes y emblemas para el 
 
 **[Probar las alertas y copiar el widget](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/)** · [Descargar las seis melodías](https://tomasgerling.github.io/cualquiera98-twitch-alerts/Reino-de-Cualquiera.zip) · [Probar la mascota](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/monito/preview.html)
 
-## C98 Stream Manager · 0.7.4
+## C98 Stream Manager · 0.7.5
 
 [Instalación y versiones](stream-manager/README.md) · [Starting Soon](stream-manager/escenas/starting-soon/README.md) · [Petshop](stream-manager/escenas/petshop/README.md) · [Gaming](stream-manager/escenas/gaming/README.md)
 
-El servidor local de Windows recibe los eventos de Twitch y sigue la escena de Programa en OBS. Incluye las alertas medievales, las tres escenas y el bot Kualqui con 600 frases. Versión en prueba durante los directos. Los widgets de StreamElements siguen disponibles como respaldo.
+El servidor local de Windows recibe los eventos de Twitch y sigue la escena de Programa en OBS. Incluye las alertas medievales, las tres escenas y el bot Kualqui con 685 frases. Versión en prueba durante los directos. Los widgets de StreamElements siguen disponibles como respaldo.
 
 ## Alertas medievales
 
