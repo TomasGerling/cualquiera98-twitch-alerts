@@ -1,0 +1,11 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const source = fs.readFileSync(path.join(__dirname,'C98-Twitch-072.cjs'),'utf8');
+const line = source.split(/\r?\n/).find(s => s.startsWith('const widgets=['));
+if (!line) throw Error('Falta el banco de widgets de la versión 0.7.2');
+const widgets = JSON.parse(line.slice('const widgets='.length).trim().replace(/;$/, ''));
+if (widgets.length !== 3 || !widgets.every(s => typeof s === 'string' && s.includes('onWidgetLoad'))) throw Error('Banco de widgets incompleto');
+const dir = fs.mkdtempSync(path.join(__dirname,'extraidos-'));
+['petshop','gaming','alertas'].forEach((name,i) => fs.writeFileSync(path.join(dir,name+'.js'),widgets[i],{flag:'wx'}));
+console.log(dir);

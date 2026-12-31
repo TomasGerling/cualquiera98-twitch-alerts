@@ -1,0 +1,10 @@
+*.dpapi
+*.dpapi.tmp
+.env
+.env.*
+C98StreamManager/
+stream-manager/*.json
+stream-manager/*.tmp
+stream-manager/*.log
+stream-manager/C98-prueba-*.cjs
+node_modules/
