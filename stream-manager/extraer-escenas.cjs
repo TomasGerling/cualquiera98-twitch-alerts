@@ -1,11 +1,15 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const source = fs.readFileSync(path.join(__dirname,'C98-Twitch-072.cjs'),'utf8');
+const source = fs.readFileSync(path.join(__dirname,'C98-Twitch-074.cjs'),'utf8');
 const line = source.split(/\r?\n/).find(s => s.startsWith('const widgets=['));
-if (!line) throw Error('Falta el banco de widgets de la versión 0.7.2');
+if (!line) throw Error('Falta el banco de widgets de la versión 0.7.4');
 const widgets = JSON.parse(line.slice('const widgets='.length).trim().replace(/;$/, ''));
 if (widgets.length !== 3 || !widgets.every(s => typeof s === 'string' && s.includes('onWidgetLoad'))) throw Error('Banco de widgets incompleto');
+const intro = source.split(/\r?\n/).find(s => s.startsWith('const introPage='));
+if (!intro) throw Error('Falta Starting Soon');
+const html = JSON.parse(intro.slice('const introPage='.length).trim().replace(/;$/, ''));
 const dir = fs.mkdtempSync(path.join(__dirname,'extraidos-'));
 ['petshop','gaming','alertas'].forEach((name,i) => fs.writeFileSync(path.join(dir,name+'.js'),widgets[i],{flag:'wx'}));
+fs.writeFileSync(path.join(dir,'starting-soon.html'),html,{flag:'wx'});
 console.log(dir);
