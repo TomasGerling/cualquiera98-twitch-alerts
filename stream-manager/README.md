@@ -4,7 +4,7 @@ Versión en prueba · 31 de diciembre de 2026 · Windows con Node.js 22.4 o post
 
 ## Archivos y arranque
 
-1. Usá la carpeta completa. El iniciador necesita `C98-Twitch-072.cjs` o bien la base `C98-Twitch-071.cjs` y el actualizador `Kualqui-600.cjs`. Sin uno de esos servidores, el iniciador por sí solo no funciona.
+1. Descargá la carpeta completa y dejá juntos [C98-Twitch-072.cjs](C98-Twitch-072.cjs) e [Iniciar-C98-072.cmd](Iniciar-C98-072.cmd). La base 071 y el actualizador Kualqui-600 permiten regenerar el 072 si falta.
 2. Cerrá el servidor anterior con Ctrl+C. Ejecutá `Iniciar-C98-072.cmd`. P abre el panel y M arranca minimizado. Si ya existe el 072 se conserva. Para comprobarlo sin conectar las cuentas, ejecutá `node C98-Twitch-072.cjs --test`.
 3. Abrí [el panel](http://127.0.0.1:3098/). En Twitch vinculá Cualquiera98 con el Client ID de una aplicación pública y el código de dispositivo. Comprobá las siete suscripciones en observación.
 4. Usá las fuentes de [Petshop](escenas/petshop/README.md), [Gaming](escenas/gaming/README.md) y [alertas](http://127.0.0.1:3098/alertas) (900 × 200). Reutilizá la misma fuente de alertas. Activá el sonido en el panel. Las simulaciones también aparecen en las fuentes locales abiertas.
@@ -25,7 +25,7 @@ Saludos en directo, memoria de visitas y agradecimientos opcionales por raids, s
 
 ## Respaldo
 
-El código de las escenas y las alertas está integrado en el servidor. Con el servidor 072 en esta carpeta, `node extraer-escenas.cjs` recupera los tres widgets sin ejecutar la aplicación. No incluye capturas, dispositivos ni una colección de escenas de OBS.
+El servidor integra los tres widgets. Las copias de [Petshop](escenas/petshop/widget.js), [Gaming](escenas/gaming/widget.js) y [alertas](escenas/alertas/widget.js) permiten revisar el código por separado. Editarlas no modifica el servidor. Con el servidor 072 en esta carpeta, `node extraer-escenas.cjs` recupera los tres widgets sin ejecutar la aplicación. No incluye capturas, dispositivos ni una colección de escenas de OBS.
 
 Los tokens y la clave de OBS se protegen con DPAPI del usuario de Windows. Las preferencias, ventas y visitas quedan en archivos locales. No subas la carpeta `%LOCALAPPDATA%\C98StreamManager`, credenciales, registros ni exportaciones personales de OBS.
 
