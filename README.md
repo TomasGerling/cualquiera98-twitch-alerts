@@ -4,11 +4,19 @@ Alertas medievales en pixel art, mascota interactiva, emotes y emblemas para el 
 
 **[Probar las alertas y copiar el widget](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/)** · [Descargar las seis melodías](https://tomasgerling.github.io/cualquiera98-twitch-alerts/Reino-de-Cualquiera.zip) · [Probar la mascota](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/monito/preview.html)
 
-## C98 Stream Manager · 0.7.9
+## C98 Stream Manager · 0.8.0
 
-[Instalación y versiones](stream-manager/README.md) · [Starting Soon](stream-manager/escenas/starting-soon/README.md) · [Petshop](stream-manager/escenas/petshop/README.md) · [Gaming](stream-manager/escenas/gaming/README.md)
+[Instalación y versiones](stream-manager/README.md) · [Starting Soon](stream-manager/escenas/starting-soon/README.md) · [Petshop](stream-manager/escenas/petshop/README.md) · [Gaming](stream-manager/escenas/gaming/README.md) · [Ending Soon](stream-manager/escenas/ending-soon/README.md)
 
-El servidor local de Windows recibe los eventos de Twitch y sigue la escena de Programa en OBS. Incluye las alertas medievales, las tres escenas y el bot Kualqui con 685 frases. Gaming muestra los últimos tres mensajes con emotes animados de Twitch y un pergamino para las alertas. Kualqui puede comentar en directo según la actividad del chat, las palabras clave y las animaciones del monito. Los widgets de StreamElements siguen disponibles como respaldo.
+El servidor local de Windows recibe los eventos de Twitch y sigue la escena de Programa en OBS. Incluye las alertas medievales, las cuatro escenas y el bot Kualqui con 685 frases. Gaming muestra los últimos tres mensajes con emotes animados de Twitch y un pergamino para las alertas. Kualqui puede comentar en directo según la actividad del chat, las palabras clave y las animaciones del monito. Los widgets de StreamElements siguen disponibles como respaldo.
+
+**Ending Soon** cierra el directo al amanecer con créditos dinámicos, tiempo de aventura y un barco que lleva a Kualqui de raid. Para anticipar la animación usá `!barco canal`.
+
+## Transiciones del reino
+
+[Guía de OBS](transiciones/README.md) · [Exportador de 11 transiciones](transiciones/C98-Reino-OBS.html) · [Script aleatorio v2](transiciones/C98-Aleatorias-v2.lua)
+
+Los videos se generan localmente desde el exportador. Configurá un Stinger llamado **C98** con un corte a los **800 ms**. La versión 2 prepara el siguiente video después del cambio de escena para evitar la doble reproducción.
 
 ## Alertas medievales
 
