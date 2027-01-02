@@ -1,13 +1,13 @@
-# C98 Stream Manager 0.7.9
+# C98 Stream Manager 0.8.0
 
 Gaming probado en OBS por Cualquiera98 · Windows con Node.js 22.4 o posterior. No requiere npm install.
 
 ## Archivos y arranque
 
-1. Para una instalación nueva solo necesitás descargar y dejar juntos [C98-Twitch-079.cjs](C98-Twitch-079.cjs) e [Iniciar-C98-079.cmd](Iniciar-C98-079.cmd). Las 685 frases están integradas en el servidor. `Kualqui-600.cjs` solo se usa para regenerar la versión 0.7.2 desde la 0.7.1.
-2. Cerrá el servidor anterior con Ctrl+C. Ejecutá `Iniciar-C98-079.cmd`. P abre el panel y M arranca minimizado. Para comprobarlo sin conectar las cuentas, ejecutá `node C98-Twitch-079.cjs --test`.
-3. Abrí [el panel](http://127.0.0.1:3098/). En Twitch vinculá Cualquiera98 con el Client ID de una aplicación pública y el código de dispositivo. Comprobá las diez suscripciones en observación.
-4. Usá las fuentes de [Starting Soon](escenas/starting-soon/README.md), [Petshop](escenas/petshop/README.md), [Gaming](escenas/gaming/README.md) y [alertas](http://127.0.0.1:3098/alertas) (900 × 200). Reutilizá la misma fuente de alertas. Activá el sonido en el panel. Las simulaciones también aparecen en las fuentes locales abiertas.
+1. Para una instalación nueva solo necesitás descargar y dejar juntos [C98-Twitch-080.cjs](C98-Twitch-080.cjs) e [Iniciar-C98-080.cmd](Iniciar-C98-080.cmd). Las 685 frases están integradas en el servidor. `Kualqui-600.cjs` solo se usa para regenerar la versión 0.7.2 desde la 0.7.1.
+2. Cerrá el servidor anterior con Ctrl+C. Ejecutá `Iniciar-C98-080.cmd`. P abre el panel y M arranca minimizado. Para comprobarlo sin conectar las cuentas, ejecutá `node C98-Twitch-080.cjs --test`.
+3. Abrí [el panel](http://127.0.0.1:3098/). En Twitch vinculá Cualquiera98 con el Client ID de una aplicación pública y el código de dispositivo. Comprobá las 13 suscripciones en observación.
+4. Usá las fuentes de [Starting Soon](escenas/starting-soon/README.md), [Petshop](escenas/petshop/README.md), [Gaming](escenas/gaming/README.md), [Ending Soon](escenas/ending-soon/README.md) y [alertas](http://127.0.0.1:3098/alertas) (900 × 200). Reutilizá la misma fuente de alertas. Activá el sonido en el panel. Las simulaciones también aparecen en las fuentes locales abiertas.
 5. En OBS activá el servidor WebSocket con autenticación. En la pestaña OBS conectá al puerto local configurado (habitualmente 4455). Asigná mascota y alertas por escena y guardá el automático. Una escena sin asignar o la pérdida de OBS pausa las salidas automáticas. La vista previa de Estudio no cambia el destino. Las salidas manuales desactivan el automático.
 6. Para vincular Kualqui, pedí su código y autorizalo con la cuenta del bot en una ventana privada. Probá la vista privada con `!kualqui` y una escena activa antes de publicar. El comando funciona incluso fuera de directo. El modo público se recuerda entre reinicios. Pausá el bot para impedir respuestas.
 
@@ -41,7 +41,7 @@ Estas intervenciones requieren un directo activo en Gaming o Petshop y respetan 
 
 ## Respaldo
 
-El servidor integra los tres widgets. Las copias de [Petshop](escenas/petshop/widget.js), [Gaming](escenas/gaming/widget.js) y [alertas](escenas/alertas/widget.js) permiten revisar el código por separado. Editarlas no modifica el servidor. Con el servidor 079 en esta carpeta, `node extraer-escenas.cjs` recupera los tres widgets y el [HTML de inicio](escenas/starting-soon/index.html) sin ejecutar la aplicación. No incluye capturas, dispositivos ni una colección de escenas de OBS.
+El servidor integra los tres widgets. Las copias de [Petshop](escenas/petshop/widget.js), [Gaming](escenas/gaming/widget.js) y [alertas](escenas/alertas/widget.js) permiten revisar el código por separado. Editarlas no modifica el servidor. Con el servidor 080 en esta carpeta, `node extraer-escenas.cjs` recupera los tres widgets y los HTML de [inicio](escenas/starting-soon/index.html) y [cierre](escenas/ending-soon/index.html) sin ejecutar la aplicación. No incluye capturas, dispositivos ni una colección de escenas de OBS.
 
 Los tokens y la clave de OBS se protegen con DPAPI del usuario de Windows. Las preferencias, ventas y visitas quedan en archivos locales. No subas la carpeta `%LOCALAPPDATA%\C98StreamManager`, credenciales, registros ni exportaciones personales de OBS.
 
@@ -60,3 +60,4 @@ Los tokens y la clave de OBS se protegen con DPAPI del usuario de Windows. Las p
 - 0.7.7 — Dos líneas por mensaje con ajuste por palabras y puntos suspensivos.
 - 0.7.8 — Ancho fijo de 400 px, fondo más oscuro y nombres visibles sin el recorte de 11 caracteres.
 - 0.7.9 — Emotes nativos animados en la fuente Gaming de OBS con respaldo estático. El iniciador del repositorio usa directamente el servidor 079.
+- 0.8.0 — [Amanecer](escenas/ending-soon/README.md) en `/final`, créditos por directo, duración, despedida opcional y animación de raid. Las [transiciones aleatorias](../transiciones/README.md) se configuran por separado en OBS.
