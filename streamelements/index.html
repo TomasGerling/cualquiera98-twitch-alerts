@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{background:#11101c;color:#fff1d4;font:16px/1.5 system-ui;margin:auto;max-width:925px;padding:26px 16px}h1{font:700 clamp(24px,5vw,39px) monospace;margin:6px 0 22px}h2{font-size:20px}small,a{color:#83ebc3}small{font:bold 13px monospace;letter-spacing:2px}#screen{background:repeating-conic-gradient(#302a42 0% 25%,#39334b 0% 50%) 50% /24px 24px;padding:5% 3%;border-radius:10px;position:relative}iframe{display:block;width:100%;aspect-ratio:4.5;border:0}nav,footer{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}button,input{font:inherit;padding:9px;border-radius:6px;color:inherit;border:1px solid #635d79;background:#262337;max-width:100%}button{cursor:pointer}button:hover,button:focus{border-color:#83ebc3}button:disabled{opacity:.5}#copy button{background:#90edcc;color:#0e2020;font-weight:bold}#events{display:grid;grid-template-columns:repeat(3,1fr)}#events button{text-align:left;border-left:4px solid var(--a)}span{display:block;color:var(--a);font:700 12px monospace}textarea{width:100%;height:90px}label{font-size:14px}output{color:#ffdd76}footer{border-top:1px solid #564969;padding-top:16px}@media(max-width:560px){#events{grid-template-columns:1fr 1fr}}
 </style>
-<small>CUALQUIERA98 / TWITCH</small><h1>El Reino de Cualquiera</h1>
+<script src="../reino-nav.js" data-page="alertas"></script><small>CUALQUIERA98 / TWITCH</small><h1>El Reino de Cualquiera</h1>
 <div id="screen"><iframe id="preview" title="Prueba de alertas" allow="autoplay" src="prueba.html"></iframe></div>
 <nav><label>Usuario <input id="name" maxlength="25" size="13" value="NicoArg"></label><label>Cantidad o meses <input type="number" id="amount" min="1" max="999999" style="width:104px" placeholder="Auto"></label><label>Volumen <input id="level" type="range" min="0" max="100" value="25"></label></nav>
 <div id="events"></div><p>Elegí un personaje para probarlo con sonido. Las alertas se reproducen en orden. <button id="skip">Saltar</button></p>
@@ -12,7 +12,7 @@
 <ol><li>En tu overlay, agregá un <strong>Custom Widget</strong> de 900 × 200 px. Mantené la mascota en su propio widget.</li><li>En <strong>Open Editor</strong> vaciá HTML y CSS. Reemplazá JS y Fields usando los botones de abajo. El JS ya incluye las animaciones y los MP3.</li><li>Guardá con Done y Save. Probá los seis botones del widget. Desactivá las alertas anteriores cuando confirmes que funciona y actualizá la fuente de navegador en OBS.</li></ol>
 <nav id="copy"><button data-file="widget.js">Copiar JS</button><button data-file="fields.json">Copiar Fields</button></nav>
 <output id="status" role="status"></output><textarea hidden readonly aria-label="Código para copiar"></textarea>
-<footer><a href="../Reino-de-Cualquiera.zip" download>Descargar 6 MP3</a> · <a href="monito/preview.html">Mascota V4</a> · <a href="../widget/?preview=1">Versión clásica</a> · <a href="https://github.com/TomasGerling/cualquiera98-twitch-alerts">GitHub</a></footer>
+<footer><a href="../?ver=musica">Escuchar los 6 temas</a> · <a href="../Reino-de-Cualquiera.zip" download>Descargar 6 MP3</a> · <a href="../?ver=transiciones">Ver transiciones</a></footer>
 <script>
 const $=id=>document.getElementById(id),frame=$('preview');
 function send(type,detail){const w=frame.contentWindow;w.dispatchEvent(new w.CustomEvent(type,{detail}))}
