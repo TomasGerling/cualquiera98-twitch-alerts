@@ -1,9 +1,9 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const source = fs.readFileSync(path.join(__dirname,'C98-Twitch-075.cjs'),'utf8');
+const source = fs.readFileSync(path.join(__dirname,'C98-Twitch-079.cjs'),'utf8');
 const line = source.split(/\r?\n/).find(s => s.startsWith('const widgets=['));
-if (!line) throw Error('Falta el banco de widgets de la versión 0.7.5');
+if (!line) throw Error('Falta el banco de widgets de la versión 0.7.9');
 const widgets = JSON.parse(line.slice('const widgets='.length).trim().replace(/;$/, ''));
 if (widgets.length !== 3 || !widgets.every(s => typeof s === 'string' && s.includes('onWidgetLoad'))) throw Error('Banco de widgets incompleto');
 const intro = source.split(/\r?\n/).find(s => s.startsWith('const introPage='));
