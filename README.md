@@ -2,11 +2,17 @@
 
 Alertas medievales en pixel art, mascota interactiva, emotes y emblemas para el canal **Cualquiera98**. Los personajes hablan con texto progresivo y sonidos cortos de RPG. La mascota funciona de manera independiente.
 
-**[Galería interactiva del canal](https://tomasgerling.github.io/cualquiera98-twitch-alerts/)** · [Amanecer](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=final) · [Transiciones](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=transiciones) · [Petshop](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=petshop)
+**[Galería interactiva del canal](https://tomasgerling.github.io/cualquiera98-twitch-alerts/)** · [Probar los 25 canjes](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=canjes) · [Amanecer](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=final) · [Transiciones](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=transiciones) · [Petshop](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=petshop)
 
 **[Probar las alertas y copiar el widget](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/)** · [Descargar las seis melodías](https://tomasgerling.github.io/cualquiera98-twitch-alerts/Reino-de-Cualquiera.zip) · [Probar la mascota](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/monito/preview.html)
 
-## C98 Stream Manager · 0.8.0
+## C98 Stream Manager · 0.8.7
+
+**[Taller de canjes](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=canjes)** · [Instalación y catálogo de puntos](stream-manager/README.md#canjes)
+
+Las cinco tandas reúnen 25 animaciones. Probá la pesca, el duelo o el despertar del dragón sobre Gaming, Petshop, Starting Soon, Ending Soon o fondo transparente. Podés cambiar la velocidad, saltar a un momento de la animación y cargar una captura local. La demo simula los mensajes de Kualqui y funciona sin iniciar sesión en Twitch.
+
+En directo, Stream Manager sigue la escena de Programa, adapta la posición del mono al recorte de Gaming y al modo de atención del Petshop, y gestiona la cola de canjes. Las visitas y los capítulos del reino se configuran en Aventuras.
 
 [Instalación y versiones](stream-manager/README.md) · [Starting Soon](stream-manager/escenas/starting-soon/README.md) · [Petshop](stream-manager/escenas/petshop/README.md) · [Gaming](stream-manager/escenas/gaming/README.md) · [Ending Soon](stream-manager/escenas/ending-soon/README.md)
 

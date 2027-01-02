@@ -1,15 +1,56 @@
-# C98 Stream Manager 0.8.0
+# C98 Stream Manager 0.8.7
 
 Gaming probado en OBS por Cualquiera98 · Windows con Node.js 22.4 o posterior. No requiere npm install.
 
 ## Archivos y arranque
 
-1. Para una instalación nueva solo necesitás descargar y dejar juntos [C98-Twitch-080.cjs](C98-Twitch-080.cjs) e [Iniciar-C98-080.cmd](Iniciar-C98-080.cmd). Las 685 frases están integradas en el servidor. `Kualqui-600.cjs` solo se usa para regenerar la versión 0.7.2 desde la 0.7.1.
-2. Cerrá el servidor anterior con Ctrl+C. Ejecutá `Iniciar-C98-080.cmd`. P abre el panel y M arranca minimizado. Para comprobarlo sin conectar las cuentas, ejecutá `node C98-Twitch-080.cjs --test`.
-3. Abrí [el panel](http://127.0.0.1:3098/). En Twitch vinculá Cualquiera98 con el Client ID de una aplicación pública y el código de dispositivo. Comprobá las 13 suscripciones en observación.
+1. Guardá juntos [C98-Twitch-084.cjs](C98-Twitch-084.cjs), [Iniciar-C98-087.cmd](Iniciar-C98-087.cmd) y [Taller-de-canjes-C98-V5.html](Taller-de-canjes-C98-V5.html). Usá los archivos originales de GitHub o descargá el ZIP del repositorio. Conservá los nombres exactos.
+2. Cerrá el servidor anterior con Ctrl+C. Ejecutá `Iniciar-C98-087.cmd` para generar `C98-Twitch-087.cjs`, correr las pruebas y abrir el panel. La base 0.8.4 se conserva. Si ya hay una copia distinta del servidor generado, guardala aparte antes de volver a iniciar.
+3. Abrí [el panel](http://127.0.0.1:3098/). En Twitch vinculá Cualquiera98 con el Client ID de una aplicación pública y el código de dispositivo. Comprobá las 14 suscripciones en observación.
 4. Usá las fuentes de [Starting Soon](escenas/starting-soon/README.md), [Petshop](escenas/petshop/README.md), [Gaming](escenas/gaming/README.md), [Ending Soon](escenas/ending-soon/README.md) y [alertas](http://127.0.0.1:3098/alertas) (900 × 200). Reutilizá la misma fuente de alertas. Activá el sonido en el panel. Las simulaciones también aparecen en las fuentes locales abiertas.
 5. En OBS activá el servidor WebSocket con autenticación. En la pestaña OBS conectá al puerto local configurado (habitualmente 4455). Asigná mascota y alertas por escena y guardá el automático. Una escena sin asignar o la pérdida de OBS pausa las salidas automáticas. La vista previa de Estudio no cambia el destino. Las salidas manuales desactivan el automático.
 6. Para vincular Kualqui, pedí su código y autorizalo con la cuenta del bot en una ventana privada. Probá la vista privada con `!kualqui` y una escena activa antes de publicar. El comando funciona incluso fuera de directo. El modo público se recuerda entre reinicios. Pausá el bot para impedir respuestas.
+
+## Canjes
+
+[Probar el taller público](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=canjes) · [Panel local de canjes](http://127.0.0.1:3098/canjes) · [Aventuras](http://127.0.0.1:3098/aventuras)
+
+1. Conectá Cualquiera98 con el permiso `channel:manage:redemptions`. Si venís de una versión sin canjes, volvé a vincular la cuenta.
+2. En OBS creá una fuente Navegador de **1920 × 1080** con `http://127.0.0.1:3098/canjes-obs`. Colocala arriba y reutilizá la misma fuente en las escenas compatibles. Actualizá también Marco, Petshop y Starting Soon.
+3. Con el servidor abierto, verificá que el panel detecte una sola fuente. Probá una animación sin gastar puntos. El ensayo aparece en OBS y puede verse en directo. El taller público permite ensayar fuera de OBS.
+4. Revisá las coordenadas en las cuatro esquinas. En Gaming se usa el recorte de Marco. Si falla la lectura se puede guardar una posición de respaldo. Petshop comunica cuándo el mono está atendiendo.
+5. Usá **Crear faltantes en Twitch**, comprobá las 25 vinculaciones y elegí **Activar en directo**. Los canjes se pausan fuera de directo, sin fuente disponible o en Ending Soon. Pausalos antes de cerrar el servidor. Si se interrumpe una animación, revisá las confirmaciones pendientes en el panel y la cola de Twitch.
+6. Las legendarias pueden enviar un mensaje al terminar si Kualqui está en modo público. Las pruebas no publican en el chat.
+
+### Catálogo predeterminado
+
+| Tanda | Rareza | Canje | Puntos | Duración |
+|---|---|---|---:|---:|
+| 1 | Común | Una banana | 100 | 8 s |
+| 1 | Poco común | Ronda de mate | 300 | 11 s |
+| 1 | Rara | El cofre misterioso | 1000 | 14 s |
+| 1 | Épica | El rey ha muerto | 5000 | 17 s |
+| 1 | Legendaria | Alteración del universo | 10000 | 23 s |
+| 2 | Común | Tomatazo | 150 | 8 s |
+| 2 | Poco común | De pesca | 400 | 13 s |
+| 2 | Rara | Ataque de Vhalestra | 1250 | 14 s |
+| 2 | Épica | La invasión pirata | 3500 | 19 s |
+| 2 | Legendaria | Error 404 · Cualquiera98 | 10000 | 24 s |
+| 3 | Común | Caricias | 100 | 8 s |
+| 3 | Poco común | Poción sospechosa | 450 | 12 s |
+| 3 | Rara | Entrenamiento ninja | 1000 | 14 s |
+| 3 | Épica | Duelo al amanecer | 3000 | 19 s |
+| 3 | Legendaria | El fin de los tiempos | 12500 | 24 s |
+| 4 | Común | A dormir | 200 | 10 s |
+| 4 | Poco común | Estrella de rock | 500 | 13 s |
+| 4 | Rara | Actividad paranormal | 1250 | 15 s |
+| 4 | Épica | La furia de Vhalestra | 4500 | 19 s |
+| 4 | Legendaria | Apocalipsis del reino | 15000 | 25 s |
+| 5 | Común | Hielito | 150 | 8 s |
+| 5 | Poco común | Mal día | 400 | 12 s |
+| 5 | Rara | Lluvia de bananas | 1500 | 15 s |
+| 5 | Épica | Aprendiz de hechicero | 4000 | 20 s |
+| 5 | Legendaria | El despertar ancestral | 15000 | 26 s |
 
 ## Kualqui
 
