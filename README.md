@@ -2,6 +2,8 @@
 
 Alertas medievales en pixel art, mascota interactiva, emotes y emblemas para el canal **Cualquiera98**. Los personajes hablan con texto progresivo y sonidos cortos de RPG. La mascota funciona de manera independiente.
 
+**[Galería interactiva del canal](https://tomasgerling.github.io/cualquiera98-twitch-alerts/)** · [Amanecer](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=final) · [Transiciones](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=transiciones) · [Petshop](https://tomasgerling.github.io/cualquiera98-twitch-alerts/?ver=petshop)
+
 **[Probar las alertas y copiar el widget](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/)** · [Descargar las seis melodías](https://tomasgerling.github.io/cualquiera98-twitch-alerts/Reino-de-Cualquiera.zip) · [Probar la mascota](https://tomasgerling.github.io/cualquiera98-twitch-alerts/streamelements/monito/preview.html)
 
 ## C98 Stream Manager · 0.8.0
